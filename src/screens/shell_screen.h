@@ -11,7 +11,7 @@ namespace ciniva {
 
 class ShellScreen : public Screen {
 public:
-    enum class Section { Home, Movies, Shows, Settings, Plugin };
+    enum class Section { Home, Movies, Shows, Files, Settings, Plugin };
 
     ShellScreen(HWND hwnd, AppModel& model);
     void paint(ui::Ui& ui, const ui::Rect& bounds) override;

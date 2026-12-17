@@ -337,7 +337,9 @@ void PlayerScreen::tick() {
 
     if (!paused_ && loaded_ && now - last_report_ >= 10) report(true);
 
-    if (up_next_ && up_next_->countdown && now >= next_countdown_) {
+    if (up_next_ && up_next_->countdown && paused_) {
+        next_countdown_ = now + 1;
+    } else if (up_next_ && up_next_->countdown && now >= next_countdown_) {
         next_countdown_ = now + 1;
         if (*up_next_->countdown <= 1) {
             play_up_next();

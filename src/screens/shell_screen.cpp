@@ -61,6 +61,7 @@ void ShellScreen::select(Section s) {
     case Section::Home: stack_.push_back(make_home_page(nav())); break;
     case Section::Movies: stack_.push_back(make_library_page(nav(), LibraryKind::Movies)); break;
     case Section::Shows: stack_.push_back(make_library_page(nav(), LibraryKind::Shows)); break;
+    case Section::Files: stack_.push_back(make_files_page(nav())); break;
     case Section::Settings: stack_.push_back(make_settings_page(nav(), hwnd_)); break;
     case Section::Plugin: break;
     }
@@ -166,6 +167,7 @@ void ShellScreen::paint_sidebar(Ui& ui, const Rect& r) {
     y += 24;
     item("Movies", icon::movie, !searching && section_ == Section::Movies, make_id("nav.movies"), [this] { select(Section::Movies); });
     item("Shows", icon::tv, !searching && section_ == Section::Shows, make_id("nav.shows"), [this] { select(Section::Shows); });
+    item("Files", icon::list, !searching && section_ == Section::Files, make_id("nav.files"), [this] { select(Section::Files); });
 
     bool header = false;
     for (auto& p : model_.plugin_infos) {

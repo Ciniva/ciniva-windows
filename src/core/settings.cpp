@@ -68,6 +68,7 @@ std::string Settings::to_json() const {
         {"seek_short", seek_short},
         {"seek_medium", seek_medium},
         {"seek_long", seek_long},
+        {"buffer_seconds", buffer_seconds},
         {"auto_update", auto_update},
         {"sort_movies", sort_movies},
         {"sort_shows", sort_shows},
@@ -98,6 +99,7 @@ void Settings::from_json(const std::string& text) {
     read("seek_short", seek_short);
     read("seek_medium", seek_medium);
     read("seek_long", seek_long);
+    read("buffer_seconds", buffer_seconds);
     read("auto_update", auto_update);
     read("sort_movies", sort_movies);
     read("sort_shows", sort_shows);

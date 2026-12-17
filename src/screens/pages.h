@@ -15,5 +15,6 @@ std::unique_ptr<Page> make_search_page(Nav nav, const std::string& query);
 std::unique_ptr<Page> make_movie_page(Nav nav, int id);
 std::unique_ptr<Page> make_show_page(Nav nav, int id);
 std::unique_ptr<Page> make_settings_page(Nav nav, HWND hwnd);
+std::unique_ptr<Page> make_files_page(Nav nav);
 
 }

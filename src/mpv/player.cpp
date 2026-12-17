@@ -6,6 +6,7 @@
 #include "core/text.h"
 #include "mpv/mpv_api.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <string>
 #include <utility>
@@ -75,9 +76,10 @@ void Player::initialize(HWND wid, double volume) {
         {"ytdl", "no"},
         {"user-agent", "Ciniva-Windows/1.0"},
         {"cache", "yes"},
-        {"demuxer-max-bytes", "1024MiB"},
+        {"demuxer-max-bytes", std::to_string(std::max(1024, s.buffer_seconds * 12)) + "MiB"},
         {"demuxer-max-back-bytes", "256MiB"},
-        {"demuxer-readahead-secs", "60"},
+        {"demuxer-readahead-secs", std::to_string(std::max(5, s.buffer_seconds))},
+        {"cache-secs", std::to_string(std::max(5, s.buffer_seconds))},
         {"network-timeout", "30"},
         {"audio-channels", "auto"},
         {"tone-mapping", "auto"},

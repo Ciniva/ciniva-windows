@@ -41,6 +41,7 @@ add_executable(ciniva WIN32
     src/app/updater.cpp
     src/app/video_host.cpp
     src/screens/components.cpp
+    src/screens/files_page.cpp
     src/screens/login_screen.cpp
     src/screens/pages.cpp
     src/screens/plugin_page.cpp

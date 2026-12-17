@@ -152,6 +152,12 @@ protected:
                  [&](float x, float cy) {
                      toggle(ui, make_id("set.auto"), x, cy, s.autoplay_next, [this, &s] { s.autoplay_next = !s.autoplay_next; changed(); });
                  });
+        y += row(ui, r, y, "Buffer ahead",
+                 "How far ahead to read while streaming. Longer rides out slow Wi-Fi but uses more memory. Applies to the next video.", 34,
+                 [&](float x, float cy) {
+                     choices(ui, "set.buffer", x, cy, {{15, "15 s"}, {30, "30 s"}, {60, "1 min"}, {120, "2 min"}, {300, "5 min"}, {600, "10 min"}},
+                             s.buffer_seconds, [this, &s](int v) { s.buffer_seconds = v; changed(); });
+                 });
         y += row(ui, r, y, "Preferred audio languages", "ISO codes in order of preference, separated by commas.", 36,
                  [&](float x, float cy) { audio_.paint(ui, rect(x - 220, cy - 18, 220, 36)); });
         y += row(ui, r, y, "Preferred subtitle languages", "Leave empty to keep subtitles off unless the file forces them.", 36,
